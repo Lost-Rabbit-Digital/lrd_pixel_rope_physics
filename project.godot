@@ -18,6 +18,8 @@ config/icon="uid://c0qbemtbf1136"
 
 [autoload]
 
+LRDProfilerDebugger="*res://addons/lrd_profiler_debugger/lrd_profiler_debugger.gd"
+
 PauseMenu="*res://addons/lrd_pixel_rope_physics/examples/demo_menu.gd"
 
 [display]
@@ -28,7 +30,7 @@ window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/lrd_pixel_rope_physics/plugin.cfg")
+enabled=PackedStringArray("res://addons/lrd_pixel_rope_physics/plugin.cfg", "res://addons/lrd_profiler_debugger/plugin.cfg")
 
 [rendering]
 
