@@ -19,3 +19,6 @@ mono_crash.*.json
 
 # gdUnit4 test reports
 reports/
+
+# Rust build output (native rope prototype)
+native/*/target/
