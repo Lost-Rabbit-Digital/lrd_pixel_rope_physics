@@ -97,7 +97,7 @@ The examples live in `addons/lrd_pixel_rope_physics/examples/`. Open the repo ro
 
 | Scene | Description |
 |---|---|
-| Basic ropes | Three ropes over static boxes, placed in the editor; drag them with the mouse |
+| Basic ropes | The basics side by side: taut and slack ropes, a free end, a weight, a rope draped over a box, big pixels and a smooth line; drag any of them |
 | Dynamic bridge | Rigid-body planks joined by coupled ropes; sags and bounces under a walker and falling crates, tinted by tension, snaps under an iron weight |
 | Dynamic lights | Lanterns swinging on ropes in a dark room; PointLight2D shadows from the room and from the ropes themselves |
 | Grappling hook | Fire a hook at the ceiling with the mouse, swing, reel in/out with `rope_length`, let go and fire again |

@@ -15,6 +15,7 @@ Examples only; the addon's scripts are unchanged.
   - **Pulley System**: a counterweight lifting a crate over a wheel and a 2:1 block and tackle worked by a winch. Each straight run of rope is its own PixelRope; the example script couples the runs so their lengths add up to the rope (PixelRope doesn't wrap around wheels).
   - **Towing & Winching**: a truck tows a car (chassis on pinned wheels) over a hill, and a crane trolley's winch lifts a crate with `rope_length`; both ropes are tinted by an estimate of their tension.
   - **Technical Playground**: a panel and hotkeys for render mode, line algorithm, pixel size, segments, substeps, iterations, gravity, damping, tethers, sleeping, break threshold and collisions, applied live to three ropes, with a debug view of the points.
+- **Basic Ropes**, the first example, was three ropes placed in the editor with no help or reset. It is now scripted like the others: taut and slack ropes pinned at both ends, a free end, a rope carrying a crate, one draped over a box, an 8 px rope and a smooth `LINE` rope, each captioned with the setting that makes it different; drag any rope, R resets, and an autopilot plucks them when idle.
 - The pulley scene is renamed from `puley_demo.tscn` to `pulley_demo.tscn` (demo menu updated).
 - `docs/examples.md` now describes the ten shipped example scenes (and a few short recipes) instead of code samples that used internal fields; the README's example table matches.
 

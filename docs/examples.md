@@ -2,11 +2,10 @@
 
 The addon ships ten example scenes in `addons/lrd_pixel_rope_physics/examples/`. Open the repo root
 in Godot and run any of them; Escape or P opens a menu to switch between them, resume or restart.
-Every example builds its content in a script next to the scene (`<name>_demo.gd`, except Basic Ropes,
-which is a plain scene), so the code is the best reference for how each effect is made.
+Every example builds its content in a script next to the scene (`<name>_demo.gd`), so the code is the best reference for how each effect is made.
 
-The scripted examples share a layout: a one-line help text at the top left, **R** resets the scene,
-and most run an autopilot after a few seconds without input, so they keep moving when left alone.
+All examples share a layout: a one-line help text at the top left, **R** resets the scene, and most
+run an autopilot after a few seconds without input, so they keep moving when left alone.
 
 ## Table of Contents
 
@@ -24,8 +23,15 @@ and most run an autopilot after a few seconds without input, so they keep moving
 
 ## Basic Ropes
 
-`basic_ropes/basic_rope_demo.tscn`. Three ropes placed in the editor (no script) over static boxes.
-Drag a rope or its end anchor with the mouse. The quickest way to see the default settings.
+`basic_ropes/basic_rope_demo.tscn`. The basics side by side, each rope captioned with the setting that
+makes it different: pinned at both ends and taut, pinned at both ends and slack (DDA line algorithm),
+one end free (`dynamic_end_anchor`), carrying a crate (`end_attachment` to a `RigidBody2D`), draped
+over a box (collisions), drawn with 8 px pixels (`pixel_size`) and drawn as a smooth line
+(`render_mode` `LINE`).
+
+- Drag any rope with the mouse; the ringed end of a pinned rope moves its pin.
+- The autopilot plucks the ropes in turn (`add_point_velocity()`), swings the taut rope's pin and
+  keeps the crate swinging.
 
 ## Dynamic Bridge
 
