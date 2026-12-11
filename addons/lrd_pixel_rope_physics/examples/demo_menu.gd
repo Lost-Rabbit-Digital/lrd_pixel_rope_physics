@@ -10,7 +10,7 @@ const DEMO_SCENES: Array[Dictionary] = [
 	{"name": "Rigid Bodies", "path": "res://addons/lrd_pixel_rope_physics/examples/rigid_bodies/rigid_bodies_demo.tscn"},
 	{"name": "Rope Swing", "path": "res://addons/lrd_pixel_rope_physics/examples/rope_swing/rope_swing_demo.tscn"},
 	{"name": "Stress Test (100 ropes)", "path": "res://addons/lrd_pixel_rope_physics/examples/stress_test/stress_test_demo.tscn"},
-	{"name": "Pulley System", "path": "res://addons/lrd_pixel_rope_physics/examples/pulley_interaction/puley_demo.tscn"},
+	{"name": "Pulley System", "path": "res://addons/lrd_pixel_rope_physics/examples/pulley_interaction/pulley_demo.tscn"},
 	{"name": "Technical Playground", "path": "res://addons/lrd_pixel_rope_physics/examples/technical_playground/playground_demo.tscn"},
 	{"name": "Towing & Winching", "path": "res://addons/lrd_pixel_rope_physics/examples/towing_and_winching/towing_and_winching_demo.tscn"},
 ]
