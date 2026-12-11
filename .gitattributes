@@ -16,3 +16,8 @@
 /project.godot export-ignore
 /tests export-ignore
 /addons/gdUnit4 export-ignore
+/addons/lrd_profiler_debugger export-ignore
+/native export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/CHANGELOG.md export-ignore

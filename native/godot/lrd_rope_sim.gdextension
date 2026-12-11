@@ -1,0 +1,10 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.4
+reloadable = true
+
+[libraries]
+windows.debug.x86_64 = "res://native/godot/bin/lrd_rope_sim.dll"
+windows.release.x86_64 = "res://native/godot/bin/lrd_rope_sim.dll"
+linux.debug.x86_64 = "res://native/godot/bin/liblrd_rope_sim.so"
+linux.release.x86_64 = "res://native/godot/bin/liblrd_rope_sim.so"
