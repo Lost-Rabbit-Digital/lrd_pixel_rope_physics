@@ -3,6 +3,24 @@
 All notable changes to LRD Pixel Rope Physics (PixelRope) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [3.2.1] - 2026-12-11
+
+Examples only; the addon's scripts are unchanged.
+
+### Changed
+- Six example scenes listed in the demo menu were placeholder copies of one scene (two ropes and some boxes). They are now real, scripted examples, each with a help line, R to reset, mouse interaction and an autopilot when idle:
+  - **Dynamic Bridge**: rigid-body planks joined by ropes coupled at both ends, sagging and bouncing under a walker and falling crates; ropes are tinted by tension and snap under an iron weight, then the bridge is rebuilt. The scene runs physics at 120 Hz (restored on exit) to stiffen the chain.
+  - **Dynamic Lights**: lanterns (RigidBody2D + PointLight2D with shadows) swinging on ropes in a dark room; the room and the ropes themselves cast shadows (each rope's LightOccluder2D is rebuilt from `get_points()`). Works with the Compatibility renderer.
+  - **Grappling Hook**: a CharacterBody2D fires a hook at the ceiling with the mouse (ray cast in flight), swings on the rope, reels in/out with `rope_length`, lets go and fires again.
+  - **Pulley System**: a counterweight lifting a crate over a wheel and a 2:1 block and tackle worked by a winch. Each straight run of rope is its own PixelRope; the example script couples the runs so their lengths add up to the rope (PixelRope doesn't wrap around wheels).
+  - **Towing & Winching**: a truck tows a car (chassis on pinned wheels) over a hill, and a crane trolley's winch lifts a crate with `rope_length`; both ropes are tinted by an estimate of their tension.
+  - **Technical Playground**: a panel and hotkeys for render mode, line algorithm, pixel size, segments, substeps, iterations, gravity, damping, tethers, sleeping, break threshold and collisions, applied live to three ropes, with a debug view of the points.
+- The pulley scene is renamed from `puley_demo.tscn` to `pulley_demo.tscn` (demo menu updated).
+- `docs/examples.md` now describes the ten shipped example scenes (and a few short recipes) instead of code samples that used internal fields; the README's example table matches.
+
+### Removed
+- The unused 24 KB `dynamic_lights/lightmap.png`; the lantern light texture is a procedural gradient.
+
 ## [3.2.0] - 2026-12-11
 
 ### Added
@@ -39,5 +57,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 See the [git history](https://github.com/Lost-Rabbit-Digital/lrd_pixel_rope_physics/commits/main).
 
+[3.2.1]: https://github.com/Lost-Rabbit-Digital/lrd_pixel_rope_physics/commits/main
 [3.2.0]: https://github.com/Lost-Rabbit-Digital/lrd_pixel_rope_physics/commits/main
 [3.1.1]: https://github.com/Lost-Rabbit-Digital/lrd_pixel_rope_physics/commits/main

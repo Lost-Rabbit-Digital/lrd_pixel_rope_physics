@@ -97,15 +97,16 @@ The examples live in `addons/lrd_pixel_rope_physics/examples/`. Open the repo ro
 
 | Scene | Description |
 |---|---|
-| Basic rope | Simple rope configuration |
-| Dynamic bridges | Bridge construction with rope physics |
-| Grappling hooks | Hook and swing mechanics |
-| Pulley systems | Rope-based pulley setups |
-| Towing mechanics | Attach and tow objects |
-| Dynamic lighting | Ropes with lighting effects |
+| Basic ropes | Three ropes over static boxes, placed in the editor; drag them with the mouse |
+| Dynamic bridge | Rigid-body planks joined by coupled ropes; sags and bounces under a walker and falling crates, tinted by tension, snaps under an iron weight |
+| Dynamic lights | Lanterns swinging on ropes in a dark room; PointLight2D shadows from the room and from the ropes themselves |
+| Grappling hook | Fire a hook at the ceiling with the mouse, swing, reel in/out with `rope_length`, let go and fire again |
+| Pulley system | A counterweight lifting a crate over a wheel and a 2:1 block and tackle with a winch (pulley runs coupled in the example script) |
 | Rigid bodies | Wrecking ball on a chain, crates and a sign hanging from ropes (two-way coupling) |
 | Rope swing | A CharacterBody2D swinging from rope to rope and climbing (W/S) |
 | Stress test | 100 ropes x 50 segments with sleeping; stir them with the mouse |
+| Technical playground | Every rope setting live from a panel or hotkeys (render mode, algorithm, segments, substeps, gravity, tethers, sleeping, break point), with a debug view of the points |
+| Towing & winching | A truck towing a car over a hill and a crane winch lifting a crate, ropes tinted by tension |
 
 ---
 
@@ -117,7 +118,7 @@ Comprehensive documentation is available:
 - [API Reference](docs/api_reference.md) - Complete reference for all classes, methods, and properties
 - [Configuration Guide](docs/configuration.md) - Detailed configuration options
 - [Advanced Usage](docs/advanced_usage.md) - In-depth technical details
-- [Example Implementations](docs/examples.md) - Common use case implementations
+- [Example Scenes](docs/examples.md) - What each example scene shows and how it is built
 - [Performance Optimization](docs/performance.md) - Tips for maximum performance
 - [Troubleshooting Guide](docs/troubleshooting.md) - Solutions for common issues
 
