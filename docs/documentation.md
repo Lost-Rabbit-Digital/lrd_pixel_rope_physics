@@ -1,6 +1,6 @@
 # PixelRope Documentation
 
-![PixelRope Banner](https://img.shields.io/badge/Godot-4.4-blue) ![License](https://img.shields.io/badge/license-MPL--2.0-green) ![Version](https://img.shields.io/badge/version-3.1.0-orange)
+![PixelRope Banner](https://img.shields.io/badge/Godot-4.4%2B-blue) ![License](https://img.shields.io/badge/license-MPL--2.0-green) ![Version](https://img.shields.io/badge/version-3.1.1-orange)
 
 ## Table of Contents
 
@@ -13,7 +13,7 @@
 
 ## Introduction
 
-PixelRope is a high-performance, pixel-perfect rope simulation plugin for Godot 4.4. It provides a complete solution for creating physically simulated ropes with authentic pixelated rendering, making it ideal for retro-style games, platformers, puzzles, and any project requiring interactive rope mechanics.
+PixelRope is a high-performance, pixel-perfect rope simulation plugin for Godot 4.4 and later. It provides a complete solution for creating physically simulated ropes with authentic pixelated rendering, making it ideal for retro-style games, platformers, puzzles, and any project requiring interactive rope mechanics.
 
 Key features include:
 - Pixel-perfect rendering with multiple line algorithms (Bresenham and DDA)

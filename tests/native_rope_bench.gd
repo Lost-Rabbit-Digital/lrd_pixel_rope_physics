@@ -11,7 +11,7 @@ extends SceneTree
 ##    cell, on the live ropes and on random stress paths.
 ## 2. Timing: ms per physics frame for N ropes, per rope-step, speedup, ropes per 2 ms budget;
 ##    the same for one redraw's rasterization.
-## Not part of the addon. Needs addons/lrd_pixel_rope_physics/native/bin built (native/lrd_rope_sim).
+## Not part of the addon. Needs native/godot/bin built (from native/lrd_rope_sim).
 
 const DT := 1.0 / 60.0
 const BUDGET_US := 2000.0
@@ -89,7 +89,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	if not ClassDB.class_exists(&"LRDRopeSim"):
-		printerr("LRDRopeSim not registered: build native/lrd_rope_sim and copy the library to addons/lrd_pixel_rope_physics/native/bin")
+		printerr("LRDRopeSim not registered: build native/lrd_rope_sim and copy the library to native/godot/bin")
 		quit(2)
 		return
 	_quick = "--quick" in OS.get_cmdline_user_args()

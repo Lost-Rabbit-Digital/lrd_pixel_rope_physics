@@ -1,8 +1,8 @@
 # PixelRope
 
-A high-performance, pixel-perfect rope simulation plugin for Godot 4.7+, featuring realistic physics, customizable rendering, and interactive anchors.
+A high-performance, pixel-perfect rope simulation plugin for Godot 4.4+, featuring realistic physics, customizable rendering, and interactive anchors.
 
-**Requires Godot 4.7+**
+**Requires Godot 4.4+** (developed and tested on 4.7; the example scenes are saved with 4.7)
 
 [![Discord](https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Y7caBf7gBj)
 
@@ -41,7 +41,7 @@ A high-performance, pixel-perfect rope simulation plugin for Godot 4.7+, featuri
    ```
 2. **Project → Project Settings → Plugins** → enable **LRD Pixel Rope Physics**
 
-> Upgrading from 2.x: the folder moved from `addons/lrd_pixel_rope_physics/` to `addons/lrd_pixel_rope_physics/` and the scripts now sit at its root (`scripts/components/rope_node.gd` is now `pixel_rope.gd`). Delete the old folder, copy in the new one, and re-enable the plugin. Scenes find the scripts again by UID.
+> Upgrading from 2.x: the folder moved from `addons/pixel_rope/` to `addons/lrd_pixel_rope_physics/` and the scripts now sit at its root (`scripts/components/rope_node.gd` is now `pixel_rope.gd`). Delete the old folder, copy in the new one, and re-enable the plugin. Scenes find the scripts again by UID.
 
 ---
 
@@ -100,7 +100,7 @@ Comprehensive documentation is available:
 
 ## Contributing
 
-Contributions are welcome! Check the [GitHub issues](https://github.com/Lost-Rabbit-Digital/pixelated_rope_simulation/issues) or submit pull requests.
+Contributions are welcome! Check the [GitHub issues](https://github.com/Lost-Rabbit-Digital/lrd_pixel_rope_physics/issues) or submit pull requests.
 
 ---
 
@@ -123,3 +123,12 @@ MPL-2.0 — see [LICENSE](LICENSE.md)
 ## AI Disclosure
 
 Parts of this project, including code and documentation, were written with the help of AI tools (such as Claude). All AI-assisted work has been reviewed and tested by a human before release.
+
+---
+
+## More from Lost Rabbit Digital
+
+- [LRD NPC Bundle](https://lost-rabbit-digital.itch.io/lrd-npc-bundle): 3D NPCs that climb, vault, queue and do jobs (Godot 4.7+, paid)
+- [LRD Living World Bundle](https://lost-rabbit-digital.itch.io/lrd-living-world-bundle): 64 km open-world terrain with wildlife (Godot 4.7+, paid)
+- [All our Godot tools on itch.io](https://lost-rabbit-digital.itch.io)
+- [Spud Customs on Steam](https://store.steampowered.com/app/3291880/): our game, made with Godot
