@@ -3,6 +3,7 @@ extends Node2D
 ## (a ray cast each physics frame) trailing a PixelRope, and where it hits the ceiling the rope's
 ## start is pinned there and its end is tied to the player ([member PixelRope.end_attachment]),
 ## so the rope holds the player within [member PixelRope.rope_length] and they swing.
+## Letting go reels the hook back in.
 ## [br]Controls: left click fire, right click or Space let go, A/D pump the swing (walk on the
 ## floor), W/S or the mouse wheel reel in/out ([member PixelRope.rope_length]), R resets.
 ## With no input for a few seconds an autopilot swings from hook to hook.
@@ -37,6 +38,7 @@ var _auto_target := Vector2.ZERO
 var _auto_cooldown := 0.0
 var _rays: PhysicsRayQueryParameters2D
 var _stuck_time := 0.0
+var _retracting := false
 
 
 func _ready() -> void:
@@ -89,6 +91,8 @@ func _physics_process(delta: float) -> void:
 	_player.move_and_slide()
 	if _state == Hook.FLYING:
 		_fly(delta)
+	elif _retracting:
+		_retract(delta)
 	_wrap_player()
 	_update_hook_sprite()
 	queue_redraw()
@@ -134,6 +138,7 @@ func _fire(target: Vector2) -> void:
 	if _tip_dir == Vector2.ZERO:
 		return
 	_state = Hook.FLYING
+	_retracting = false
 	_rope.visible = true
 	# The rope node sits at the origin, so its local anchor positions are global ones. Both ends
 	# start at the hand, so the rebuilt rope isn't stretched across the screen.
@@ -179,12 +184,26 @@ func _attach(point: Vector2) -> void:
 func _release() -> void:
 	if _state == Hook.IDLE:
 		return
-	if _state == Hook.FLYING:
-		_rope.visible = false
-	_rope.end_attachment = null
-	if _rope.get_point_count() > 0:
-		_rope.add_point_velocity(_rope.segment_count, _player.velocity * 0.5)
 	_state = Hook.IDLE
+	_retracting = true
+
+
+## After letting go the hook comes loose and is reeled back to the hand; the rope stays slack
+## (its length kept above the distance) so it no longer holds the player.
+func _retract(delta: float) -> void:
+	var hand := _hand()
+	_tip = _tip.move_toward(hand, HOOK_SPEED * 0.6 * delta)
+	_rope.start_position = _tip
+	_rope.rope_length = maxf(_tip.distance_to(hand) * 1.1, 8.0)
+	if _tip.distance_to(hand) < 12.0:
+		_stow_rope()
+
+
+## Unties the rope from the player (a tied rope with a pinned start would hold them) and hides it.
+func _stow_rope() -> void:
+	_retracting = false
+	_rope.end_attachment = null
+	_rope.visible = false
 
 
 ## Pumping pushes along the swing's tangent in the direction of travel.
@@ -245,7 +264,7 @@ func _wrap_player() -> void:
 	var p := _player.global_position
 	if p.x > 1300.0 or p.x < -20.0 or p.y > 760.0:
 		_release()
-		_rope.visible = false
+		_stow_rope()
 		_player.global_position = Vector2(-10.0 if p.x > 1300.0 else 60.0, clampf(p.y, 320.0, 600.0))
 		if p.y > 760.0:
 			_player.global_position = Vector2(60, 600)
@@ -253,11 +272,11 @@ func _wrap_player() -> void:
 
 
 func _update_hook_sprite() -> void:
-	_hook_sprite.visible = _state != Hook.IDLE or _rope.visible
-	_hook_sprite.position = _tip if _state != Hook.IDLE else _rope.to_global(_rope.start_position)
+	_hook_sprite.visible = _rope.visible
+	_hook_sprite.position = _tip
 	if _state == Hook.FLYING:
 		_hook_sprite.rotation = _tip_dir.angle()
-	elif _state == Hook.ATTACHED:
+	else:
 		_hook_sprite.rotation = (_tip - _hand()).angle()
 
 
@@ -291,7 +310,9 @@ func _make_rope() -> PixelRope:
 	rope.rope_color = ROPE_COLOR
 	rope.pixel_size = 3
 	rope.long_range_tethers = true
-	rope.collision_radius = 3.0
+	# No collisions: the first points sit right on the surface the hook bit into, and pushing
+	# them out of the thick ceiling could pop them through to its far side.
+	rope.enable_collisions = false
 	rope.interaction_mode = PixelRope.GrabMode.NONE
 	rope.end_anchor_draggable = false
 	rope.show_anchor_debug = false
