@@ -9,17 +9,24 @@ A high-performance, pixel-perfect rope simulation plugin for Godot 4.4+, featuri
 <p align="center">
   <img src="docs/preview.gif" alt="PixelRope Demo" width="600"/>
 </p>
+<p align="center">
+  <img src="media/screenshot_rigid_bodies.png" alt="Ropes and a chain pulling rigid bodies" width="400"/>
+  <img src="media/screenshot_stress_test.png" alt="100 ropes x 50 segments" width="400"/>
+</p>
 
 ---
 
 ## Features
 
-- **Pixel-perfect rendering** with multiple line algorithms (Bresenham and DDA)
-- **Realistic physics** with verlet integration
-- **ECS-friendly** design for optimal performance
-- **Interactive ropes** with grabbing, breaking, and dynamic anchors
-- **Visual customization** with adjustable pixel size, spacing, and colors
-- **Collision detection** with environment objects
+- **Pixel-perfect rendering** with multiple line algorithms (Bresenham and DDA), or smooth / textured lines and per-segment sprites (chains, beads)
+- **Stable Verlet physics** with substeps and optional long-range tethers, so long or loaded ropes don't stretch or jitter
+- **Two-way coupling with bodies**: tie an end to a `RigidBody2D` and the rope pulls it (it hangs, swings and spins); tie it to a `CharacterBody2D` and the player swings on it
+- **Winches and climbing**: change `rope_length` or `segment_count` at runtime without the rope snapping
+- **Interactive ropes** with grabbing, breaking, dynamic anchors, and signals (`rope_broken`, `rope_grabbed`, `rope_released`, `state_changed`, `sleeping_changed`)
+- **Collision detection** with the environment on any `collision_mask`
+- **Crowds of ropes**: settled ropes sleep and cost nothing until touched (100 ropes x 50 segments included as an example)
+- **Live editor preview**: ropes sag and hang in the 2D viewport while you place them
+- **Pure GDScript**: works on every platform Godot exports to, including web and mobile
 
 ---
 
@@ -67,6 +74,21 @@ rope.start_position = Vector2(100, 100)
 rope.end_position = Vector2(300, 300)
 ```
 
+Tie an end to a body, and reel the rope in at runtime:
+
+```gdscript
+rope.end_attachment = $Crate            # a RigidBody2D: the rope pulls it, it swings
+rope.end_attachment_offset = Vector2(0, -16)
+rope.long_range_tethers = true          # no stretching under load
+rope.render_mode = PixelRope.RenderMode.SEGMENT_SPRITES
+rope.rope_texture = preload("res://chain_link.png")
+
+func _physics_process(delta):
+    rope.rope_length -= 40.0 * delta    # winch
+```
+
+For many decorative ropes, set `sleep_velocity` (e.g. 5) so settled ropes stop simulating.
+
 ---
 
 ## Example Scenes
@@ -81,6 +103,9 @@ The examples live in `addons/lrd_pixel_rope_physics/examples/`. Open the repo ro
 | Pulley systems | Rope-based pulley setups |
 | Towing mechanics | Attach and tow objects |
 | Dynamic lighting | Ropes with lighting effects |
+| Rigid bodies | Wrecking ball on a chain, crates and a sign hanging from ropes (two-way coupling) |
+| Rope swing | A CharacterBody2D swinging from rope to rope and climbing (W/S) |
+| Stress test | 100 ropes x 50 segments with sleeping; stir them with the mouse |
 
 ---
 

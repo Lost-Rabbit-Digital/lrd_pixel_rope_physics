@@ -48,6 +48,35 @@ This document provides a complete reference for all classes, properties, methods
 | `iterations` | int | 1 | Constraint passes per substep. Prefer raising `physics_substeps` |
 | `physics_substeps` | int | 20 | Substeps per physics frame. More = stiffer, less stretchy rope |
 | `max_stretch_factor` | float | 2.0 | Maximum stretch before rope breaks |
+| `long_range_tethers` | bool | false | Keeps every point within its along-the-rope distance of each pinned end: no stretching under load, and ropes settle instead of jittering. About one extra constraint pass |
+| `sleep_velocity` | float | 0.0 | Ropes whose points move slower than this (px/s, averaged over 30 frames) fall asleep: no simulation or redraw until a pinned end or attachment moves, the rope is grabbed, or `wake_up()` is called. 0 disables. A body pushing into a sleeping rope does not wake it |
+
+`rope_length` (float, not exported) is `segment_count * segment_length`; setting it changes `segment_length`, so it can be animated for winches and climbing.
+
+#### Rendering
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `render_mode` | RenderMode | PIXEL | `PIXEL` pixel path, `LINE` smooth strip (textured if `rope_texture` is set), `SEGMENT_SPRITES` `rope_texture` once per segment |
+| `line_width` | float | 4.0 | Thickness of the `LINE` strip and of segment sprites |
+| `rope_texture` | Texture2D | null | Tiled along the rope in `LINE` mode (keeps aspect at `line_width`; turns on `texture_repeat` if it was "Parent Node"); stretched over each segment in `SEGMENT_SPRITES` mode |
+| `texture_modulate` | Color | WHITE | Tint for `rope_texture` |
+
+#### Attachments
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `start_attachment` / `end_attachment` | Node2D | null | Node an end is tied to (overrides the dynamic anchor setting for that end) |
+| `start_attachment_offset` / `end_attachment_offset` | Vector2 | (0, 0) | Attachment point in the node's local space |
+| `pull_attached_bodies` | bool | true | Two-way coupling: a `RigidBody2D` (not frozen) gets impulses at the attachment point; a `CharacterBody2D` is kept within `rope_length` of the other end (if that end is fixed) and loses its outward velocity, so it swings. Off: the rope only follows |
+| `segment_mass` | float | 0.05 | Mass of one rope point in `RigidBody2D.mass` units |
+| `attachment_stiffness` | float | 0.2 | Fraction of a rigid body's position error past the rope's length corrected per frame |
+
+#### Editor
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `editor_preview` | bool | true | Simulates the rope in the 2D editor (no collisions, attachments stay put) so you see how it hangs. Off: a straight line |
 
 #### Anchor Properties
 
@@ -98,6 +127,16 @@ Grabbing uses `_unhandled_input`: clicks consumed by UI never grab a rope, and a
 | `break_rope()` | none | void | Manually breaks the rope |
 | `reset_rope()` | none | void | Resets a broken rope to its original state |
 | `get_state()` | none | RopeState | Returns the current rope state (NORMAL, STRETCHED, BROKEN) |
+| `get_point_count()` | none | int | Number of simulated points (`segment_count + 1`) |
+| `get_point(index)` | index: int | Vector2 | Global position of a point (0 = start) |
+| `get_points()` | none | PackedVector2Array | Copy of all point positions (global) |
+| `get_point_velocity(index)` | index: int | Vector2 | Point velocity in px/s |
+| `add_point_velocity(index, velocity)` | index: int, velocity: Vector2 | void | Adds velocity (px/s) to a point: pluck, wind, pumping a swing. Wakes the rope |
+| `get_closest_point_index(global_pos)` | global_pos: Vector2 | int | Index of the nearest point, or -1 |
+| `get_current_length()` | none | float | Current path length in px |
+| `get_stretch_ratio()` | none | float | Current length / `rope_length` (breaks at `max_stretch_factor`) |
+| `wake_up()` | none | void | Wakes a sleeping rope |
+| `is_sleeping()` | none | bool | True while asleep |
 
 ### Signals
 
@@ -106,6 +145,8 @@ Grabbing uses `_unhandled_input`: clicks consumed by UI never grab a rope, and a
 | `rope_broken` | none | Emitted when the rope breaks due to excessive stretching |
 | `rope_grabbed` | segment_index: int | Emitted when a rope segment is grabbed |
 | `rope_released` | none | Emitted when a grabbed rope segment is released |
+| `state_changed` | new_state: RopeState | Emitted when `get_state()` changes |
+| `sleeping_changed` | sleeping: bool | Emitted when the rope falls asleep or wakes up |
 
 ### Enums
 
@@ -116,6 +157,16 @@ enum RopeState {
     NORMAL,     # Rope is in normal state
     STRETCHED,  # Rope is stretched (over 80% of break threshold)
     BROKEN      # Rope is broken
+}
+```
+
+#### RenderMode
+
+```gdscript
+enum RenderMode {
+    PIXEL,            # Pixel-perfect path (Bresenham or DDA), the default
+    LINE,             # Smooth strip, rope_texture tiled along it if set
+    SEGMENT_SPRITES   # rope_texture once per segment (chains, beads)
 }
 ```
 
