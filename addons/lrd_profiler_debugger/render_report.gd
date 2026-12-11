@@ -383,14 +383,23 @@ static func _collect(object: Object, holder: Node, found: Dictionary, holders: D
 
 
 ## The names of [param object]'s properties that can hold resources. Kept by class and script,
-## except for resources with properties of their own making (shader parameters).
+## except for resources with properties of their own making (shader parameters) and numbered
+## properties, whose count is the object's own: a MeshInstance3D has a
+## [code]surface_material_override/N[/code] per surface of its mesh, an Animation [code]tracks/N/...[/code]
+## per track. Asking an object for one it hasn't is an error, so those are listed afresh each time.
 static func _properties_of(object: Object) -> PackedStringArray:
 	var script: Script = object.get_script()
 	var key := "%s %s" % [object.get_class(), script.resource_path if script else ""]
 	var cache := not object is ShaderMaterial
 	if cache and _resource_properties.has(key):
-		return _resource_properties[key]
+		var kept: Dictionary = _resource_properties[key]
+		if not kept.numbered:
+			return kept.names
+		var names: PackedStringArray = kept.names.duplicate()
+		names.append_array(_numbered_properties(object))
+		return names
 	var names := PackedStringArray()
+	var numbered := PackedStringArray()
 	for property in object.get_property_list():
 		if not property.usage & (PROPERTY_USAGE_STORAGE | PROPERTY_USAGE_EDITOR | PROPERTY_USAGE_SCRIPT_VARIABLE):
 			continue
@@ -398,11 +407,43 @@ static func _properties_of(object: Object) -> PackedStringArray:
 		if type != TYPE_OBJECT and type != TYPE_ARRAY and type != TYPE_DICTIONARY:
 			continue
 		var name: String = property.name
-		if name != "script" and name != "owner":
+		if name == "script" or name == "owner":
+			continue
+		if _is_numbered(name):
+			numbered.append(name)
+		else:
 			names.append(name)
 	if cache:
-		_resource_properties[key] = names
+		# A mesh-less MeshInstance3D has no surface properties, but the next one may.
+		_resource_properties[key] = {names = names.duplicate(),
+				numbered = not numbered.is_empty() or object is MeshInstance3D or object is Animation}
+	names.append_array(numbered)
 	return names
+
+
+## [param object]'s numbered properties ([code]surface_material_override/2[/code],
+## [code]tracks/0/path[/code]) that can hold resources.
+static func _numbered_properties(object: Object) -> PackedStringArray:
+	var names := PackedStringArray()
+	for property in object.get_property_list():
+		if not property.usage & (PROPERTY_USAGE_STORAGE | PROPERTY_USAGE_EDITOR | PROPERTY_USAGE_SCRIPT_VARIABLE):
+			continue
+		var type: int = property.type
+		if (type == TYPE_OBJECT or type == TYPE_ARRAY or type == TYPE_DICTIONARY) and _is_numbered(property.name):
+			names.append(property.name)
+	return names
+
+
+## Whether property [param name] is one of a numbered set, such as
+## [code]surface_material_override/2[/code] or [code]tracks/0/path[/code]: a path with a number
+## for one of its parts.
+static func _is_numbered(name: String) -> bool:
+	if not name.contains("/"):
+		return false
+	for part in name.split("/"):
+		if part.is_valid_int():
+			return true
+	return false
 
 
 static func _add(resource: Resource, holder: Node, found: Dictionary, holders: Dictionary, depth: int) -> void:
