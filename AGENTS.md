@@ -18,7 +18,9 @@ The repo root is also the demo/test project.
 | `addons/lrd_pixel_rope_physics/examples/` | Example scenes; `demo_menu.gd` is autoloaded as `PauseMenu` by this repo's `project.godot` only. Ships with the addon |
 | `tests/unit/` | gdUnit4 suites (`addons/gdUnit4/` is vendored) |
 | `native/lrd_rope_sim/` | Unused Rust prototype (`LRDRopeSim`); `native/godot/` holds its `.gdextension` and built binaries |
-| `tests/native_rope_bench.gd` | Parity + timing bench of PixelRope vs `LRDRopeSim`; the only user of `native/` |
+| `tests/native_rope_bench.gd` | Parity + timing bench of PixelRope vs `LRDRopeSim`; the only user of `native/`. Sim parity fails since 3.2 (damping moved to once per frame); raster parity still holds |
+| `tests/perf_bench.gd` | Many-rope timing (100 x 50 by default): awake, sleeping, 8 substeps, rasterization |
+| `media/` | Asset Store screenshots and GIF (export-ignored), rendered from the examples with `--write-movie` |
 | `addons/lrd_profiler_debugger/` | Vendored dev-only profiler, autoloaded by `project.godot`; never shipped |
 | `.gitattributes` | Export rules: the GitHub ZIP holds only `addons/lrd_pixel_rope_physics/` |
 
@@ -29,6 +31,8 @@ GODOT=D:/Godot/GodotSteam47/Godot_v4.7-stable_win64_console.exe   # any Godot 4.
 $GODOT --headless --path . --import                               # once after cloning or moving files
 $GODOT --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd -a res://tests/unit --ignoreHeadlessMode -c
 $GODOT --headless --path . -s res://tests/native_rope_bench.gd -- --quick   # optional; needs native/godot/bin
+$GODOT --headless --path . -s res://tests/perf_bench.gd [-- --ropes=100 --segments=50 --no-collisions]
+$GODOT --path . --resolution 1280x720 --fixed-fps 30 --write-movie <abs>/f.png --quit-after N <scene>  # media frames
 ```
 
 The unit run must end `0 errors | 0 failures`. The "simulation became non-finite" warning in
@@ -50,3 +54,7 @@ The unit run must end `0 errors | 0 failures`. The "simulation became non-finite
 ## Releasing
 
 Bump `version` in `plugin.cfg`, the version badge in `docs/documentation.md`, and add a `CHANGELOG.md` entry.
+
+Example scenes for new features build their content in a script (`examples/<name>/<name>_demo.gd`) and are listed in
+`demo_menu.gd`. Coupled rigid bodies: `pull_attached_bodies` applies impulses with the body's effective mass at the
+attachment point, shared between ropes on the same body (`_pixel_rope_couplings` metadata).

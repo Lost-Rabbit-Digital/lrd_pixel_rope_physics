@@ -1,6 +1,6 @@
 # PixelRope Documentation
 
-![PixelRope Banner](https://img.shields.io/badge/Godot-4.4%2B-blue) ![License](https://img.shields.io/badge/license-MPL--2.0-green) ![Version](https://img.shields.io/badge/version-3.1.1-orange)
+![PixelRope Banner](https://img.shields.io/badge/Godot-4.4%2B-blue) ![License](https://img.shields.io/badge/license-MPL--2.0-green) ![Version](https://img.shields.io/badge/version-3.2.0-orange)
 
 ## Table of Contents
 

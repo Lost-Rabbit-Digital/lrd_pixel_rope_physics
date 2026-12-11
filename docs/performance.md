@@ -4,6 +4,7 @@ This guide provides strategies for optimizing PixelRope performance, helping you
 
 ## Table of Contents
 
+- [Many Ropes (3.2)](#many-ropes-32)
 - [Key Performance Factors](#key-performance-factors)
 - [Profiling PixelRope Performance](#profiling-pixelrope-performance)
 - [Segment Count Optimization](#segment-count-optimization)
@@ -13,6 +14,34 @@ This guide provides strategies for optimizing PixelRope performance, helping you
 - [Visibility Optimization](#visibility-optimization)
 - [Multiple Rope Strategies](#multiple-rope-strategies)
 - [Mobile Device Optimization](#mobile-device-optimization)
+
+## Many Ropes (3.2)
+
+Measured with `tests/perf_bench.gd` (headless, Godot 4.7, Windows, one desktop CPU core; ranges are run-to-run variation on a busy machine):
+
+| 100 ropes x 50 segments | ms per physics frame |
+|---|---|
+| Default settings (20 substeps), all awake, collisions on or off | 35 to 55 |
+| `physics_substeps = 8`, `long_range_tethers` on, all awake | 24 to 35 |
+| Settled, with `long_range_tethers` and `sleep_velocity = 5` (100/100 asleep) | 0.2 |
+| Pixel-mode rasterization of all 100 ropes, per redraw | 4 to 9 |
+
+So a full screen of awake ropes is a 30 fps load in GDScript, while resting ones are free. Keep the number of ropes
+moving at once in the tens, or lower `physics_substeps` for background ropes.
+
+Recipe for crowds of decorative ropes (see the Stress Test example):
+
+```gdscript
+rope.physics_substeps = 8          # fewer, cheaper substeps...
+rope.long_range_tethers = true     # ...without the stretch
+rope.sleep_velocity = 5.0          # settled ropes stop simulating and redrawing
+rope.enable_collisions = false     # if they don't need to touch the level
+rope.render_mode = PixelRope.RenderMode.LINE   # cheaper to build than the pixel path
+```
+
+A sleeping rope wakes when a pinned end or an attached node moves, when it is grabbed, or when you call `wake_up()` / `add_point_velocity()`. A body pushing into a sleeping rope does not wake it, so leave sleeping off for ropes the player walks through, or wake them yourself.
+
+Far from the world origin (several thousand pixels), float precision limits how slowly a rope can move; raise `sleep_velocity` there if ropes don't fall asleep.
 
 ## Key Performance Factors
 
