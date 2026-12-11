@@ -16,6 +16,7 @@ const DEMO_SCENES: Array[Dictionary] = [
 ]
 
 var _panel: Control
+var _corner_hint: Label
 var _visible: bool = false
 var _scene_buttons: Array[Button] = []
 
@@ -41,6 +42,7 @@ func _toggle_pause() -> void:
 func _set_menu_visible(show: bool) -> void:
 	_visible = show
 	_panel.visible = show
+	_corner_hint.visible = not show
 	get_tree().paused = show
 	if show:
 		_update_current_scene_highlight()
@@ -59,6 +61,17 @@ func _update_current_scene_highlight() -> void:
 
 
 func _build_ui() -> void:
+	# Always-on corner hint, so the other examples are easy to find.
+	_corner_hint = Label.new()
+	_corner_hint.text = "Esc: all %d examples" % DEMO_SCENES.size()
+	_corner_hint.add_theme_font_size_override("font_size", 14)
+	_corner_hint.add_theme_color_override("font_color", Color(1.0, 0.75, 0.4, 0.85))
+	_corner_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	_corner_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_corner_hint.position += Vector2(-12, 8)
+	_corner_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_corner_hint)
+
 	# Full-screen dark overlay
 	var overlay := ColorRect.new()
 	overlay.color = Color(0.0, 0.0, 0.0, 0.6)
