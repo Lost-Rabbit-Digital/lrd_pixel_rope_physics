@@ -153,6 +153,7 @@ Parts of this project, including code and documentation, were written with the h
 
 ## More from Lost Rabbit Digital
 
+- [PixelRope on itch.io](https://lost-rabbit-digital.itch.io/pixelrope): this addon as a ready-to-open demo project; buying it supports development (the code here stays free)
 - [LRD NPC Bundle](https://lost-rabbit-digital.itch.io/lrd-npc-bundle): 3D NPCs that climb, vault, queue and do jobs (Godot 4.7+, paid)
 - [LRD Living World Bundle](https://lost-rabbit-digital.itch.io/lrd-living-world-bundle): 64 km open-world terrain with wildlife (Godot 4.7+, paid)
 - [All our Godot tools on itch.io](https://lost-rabbit-digital.itch.io)
