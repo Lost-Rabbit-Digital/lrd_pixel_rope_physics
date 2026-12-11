@@ -66,7 +66,9 @@ extends Node
 ## the scene's draw calls by mesh and by shader with shadows and transparency apart, and
 ## [code]VRAM[/code] lines, the biggest textures and meshes and what isn't accounted for, and
 ## [code]VRAM measured[/code] lines, what SDFGI, fog, shadow maps and each viewport take, found by
-## turning them off for a moment ([method measure_vram]). The game
+## turning them off for a moment ([method measure_vram]); [code]POP[/code] lines, what each scene
+## with copies alive costs per copy ([method log_population], see [code]population_report.gd[/code]),
+## and [code]POP spawn[/code] lines, what building one costs ([method measure_spawn_cost]). The game
 ## adds its own options with [method add_command], and groups of them with [method add_submenu].
 ## Nothing else has a key.
 ##
@@ -118,6 +120,8 @@ const SETTLE_FRAMES := 60
 const SUMMARY_SECONDS := 60.0
 ## Hitch lines written per run at most, so a game that lags all the time doesn't fill the disk.
 const MAX_LINES := 600
+## Copies of one scene spawned in a hitch's frame that earn its line a hint to spread them out.
+const SPAWN_BURST := 4
 ## Frames a hitch's line waits for its GPU time.
 const GPU_FRAMES := 2
 ## Process priority of the hook that runs after every other script, and, negated, before.
@@ -188,6 +192,7 @@ const Insights := preload("insights.gd")
 const Overlay := preload("overlay.gd")
 const RadialMenu := preload("radial_menu.gd")
 const RenderReport := preload("render_report.gd")
+const PopulationReport := preload("population_report.gd")
 
 ## Whether frames are being watched.
 var running := false
@@ -496,6 +501,8 @@ func get_commands() -> Array[Dictionary]:
 		{label = "Log draw calls", action = log_draws},
 		{label = "Log video memory", action = log_vram},
 		{label = "Measure video memory", action = measure_vram},
+		{label = "Log population", action = log_population},
+		{label = "Measure spawn cost", action = measure_spawn_cost},
 		{label = "Capture next %d frames" % CAPTURE_FRAMES, action = capture_frames.bind(CAPTURE_FRAMES)},
 	]
 	var commands: Array[Dictionary] = [{
@@ -1130,7 +1137,7 @@ static func hitch_extras(record: Dictionary) -> String:
 		said.append("zones " + Insights.top(zones, 4, true))
 	var spawned: Dictionary = record.get("spawned", {})
 	if not spawned.is_empty():
-		said.append("spawned " + Insights.top(spawned, 3))
+		said.append("spawned " + Insights.top(spawned, 3) + spawn_burst_hint(spawned))
 	var notes: PackedStringArray = record.get("notes", PackedStringArray())
 	if not notes.is_empty():
 		said.append("notes \"%s\"" % "\", \"".join(notes))
@@ -1159,6 +1166,16 @@ static func hitch_extras(record: Dictionary) -> String:
 			shown.append("%s %s" % [name, ("%.2f" % value).trim_suffix("0").trim_suffix("0").trim_suffix(".") if value is float else str(value)])
 		said.append("custom " + " ".join(shown))
 	return "" if said.is_empty() else "  " + "  ".join(said)
+
+
+## [code]" (queue or pool them)"[/code] when one scene in [param spawned] (file: copies) was
+## spawned at least [constant SPAWN_BURST] times in the frame: built over several frames or taken
+## from a pool, a wave costs no hitch.
+static func spawn_burst_hint(spawned: Dictionary) -> String:
+	for scene: String in spawned:
+		if spawned[scene] >= SPAWN_BURST:
+			return " (queue or pool them)"
+	return ""
 
 
 ## Adds [param at] to [param times], keeping the last [constant PERIOD_KEPT].
@@ -1547,6 +1564,36 @@ func render_summary() -> PackedStringArray:
 	return lines
 
 
+## Logs what each kind of instanced scene alive costs: lines starting [code]POP[/code], from
+## [method PopulationReport.population], with copies far from the active 3D camera counted apart.
+## Also in the debug menu.
+func log_population() -> PackedStringArray:
+	var lines := PopulationReport.population(get_tree().root, _camera_position())
+	_log_report(lines)
+	return lines
+
+
+## Times building one copy of each of the [param count] heaviest scenes alive (the top rows of
+## [method log_population]): lines starting [code]POP spawn[/code], from
+## [method PopulationReport.spawn_costs]. Also in the debug menu.
+func measure_spawn_cost(count := 8) -> PackedStringArray:
+	var paths := PackedStringArray()
+	for row: Dictionary in PopulationReport.rows(get_tree().root):
+		if row.copies >= 2 and not row.path.ends_with(".glb") and not row.path.ends_with(".gltf"):
+			paths.append(row.path)
+		if paths.size() >= count:
+			break
+	var lines := PopulationReport.spawn_costs(paths)
+	_log_report(lines)
+	return lines
+
+
+## Where the active 3D camera is, or null without one.
+func _camera_position() -> Variant:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	return camera.global_position if camera else null
+
+
 ## Logs what the last frame's draw calls were spent on: lines starting [code]DRAWS[/code], from
 ## [method RenderReport.draws]. Also in the debug menu.
 func log_draws() -> PackedStringArray:
@@ -1763,8 +1810,12 @@ func _forget(rid: RID) -> void:
 
 func _on_node_added(node: Node) -> void:
 	# A node with a scene file is the root of an instanced scene; its children don't have one.
-	if node.scene_file_path != "":
-		var scene := node.scene_file_path.get_file()
+	# The getter, not the property: reading a property asks the node script's _get() first, and
+	# a node just added may not be ready to answer (Dialogic's variable subsystem raised a
+	# SCRIPT ERROR on every launch of SpudCustoms, #683).
+	var scene_file := node.get_scene_file_path()
+	if scene_file != "":
+		var scene := scene_file.get_file()
 		_spawned[scene] = _spawned.get(scene, 0) + 1
 	if node is SubViewport:
 		_measure(node as SubViewport)
