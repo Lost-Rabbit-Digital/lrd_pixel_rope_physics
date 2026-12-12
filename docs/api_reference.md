@@ -207,7 +207,6 @@ enum GrabMode {
 | Method | Parameters | Return Type | Description |
 |--------|------------|-------------|-------------|
 | `get_line_points` | from_point: Vector2, to_point: Vector2, pixel_size: int, algorithm_type: LineAlgorithmType = BRESENHAM, pixel_spacing: int = 0 | Array[Vector2] | Returns points along a line using the specified algorithm |
-| `benchmark_algorithms` | from_point: Vector2, to_point: Vector2, pixel_size: int, iterations: int = 1000 | Dictionary | Compares performance between algorithms |
 
 ### LineAlgorithms Enums
 

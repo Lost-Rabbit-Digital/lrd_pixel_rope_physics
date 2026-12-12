@@ -238,20 +238,7 @@ rope.line_algorithm = LineAlgorithms.LineAlgorithmType.BRESENHAM
 rope.line_algorithm = LineAlgorithms.LineAlgorithmType.DDA
 ```
 
-You can benchmark the algorithms to see the performance difference:
-
-```gdscript
-# Compare performance and point count between algorithms
-var from_point = Vector2(100, 100)
-var to_point = Vector2(500, 300)
-var pixel_size = 4
-var results = LineAlgorithms.benchmark_algorithms(from_point, to_point, pixel_size)
-
-print("Bresenham time: ", results.bresenham_time, "ms")
-print("DDA time: ", results.dda_time, "ms")
-print("Bresenham points: ", results.bresenham_points)
-print("DDA points: ", results.dda_points)
-```
+To compare them, build the same rope with each `line_algorithm` and watch the frame time in the profiler; DDA usually draws more points.
 
 ### Custom Visual Effects
 
