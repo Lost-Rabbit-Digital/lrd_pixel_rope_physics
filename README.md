@@ -48,6 +48,8 @@ A high-performance, pixel-perfect rope simulation plugin for Godot 4.4+, featuri
    ```
 2. **Project → Project Settings → Plugins** → enable **LRD Pixel Rope Physics**
 
+Using a coding agent? [`addons/lrd_pixel_rope_physics/SKILL.md`](addons/lrd_pixel_rope_physics/SKILL.md) teaches it this addon's API.
+
 > Upgrading from 2.x: the folder moved from `addons/pixel_rope/` to `addons/lrd_pixel_rope_physics/` and the scripts now sit at its root (`scripts/components/rope_node.gd` is now `pixel_rope.gd`). Delete the old folder, copy in the new one, and re-enable the plugin. Scenes find the scripts again by UID.
 
 ---
