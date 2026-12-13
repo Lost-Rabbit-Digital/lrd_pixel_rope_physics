@@ -126,7 +126,12 @@ The unit run must end `0 errors | 0 failures`; a "simulation became non-finite" 
 ## Gotchas
 
 - The rope initializes one frame after `_ready()`. Until then `get_point_count()` is 0 and
-  `get_point()` / `add_point_velocity()` will index an empty array. Wait a frame first.
+  `get_point()` / `add_point_velocity()` will index an empty array (a script error).
+  `get_closest_point_index()` is safe and returns -1. Wait a frame first.
+- To move a pinned end at runtime, move the `StartAnchor` / `EndAnchor` child
+  (`rope.get_node("EndAnchor").position = ...`; set `dynamic_end_anchor = false` first). Pulling
+  a pinned end past `max_stretch_factor` x the rope's length breaks the rope (`rope_broken`
+  fires once, `state_changed` reports BROKEN) until `reset_rope()`.
 - `start_position` / `end_position` are local to the rope; `get_point()` returns global positions.
 - Mouse grabbing is on by default (`interaction_mode = ANY_POINT`). Turn it off for ropes the
   player should not drag. Grabbing uses `_unhandled_input`, so UI clicks never grab.
