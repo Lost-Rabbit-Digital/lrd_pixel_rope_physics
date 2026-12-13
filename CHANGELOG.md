@@ -3,6 +3,14 @@
 All notable changes to LRD Pixel Rope Physics (PixelRope) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- `SKILL.md` (the agent guide) now says how to move a pinned end at runtime (the `StartAnchor` /
+  `EndAnchor` children), what pulling it past `max_stretch_factor` does, and that
+  `get_closest_point_index()` is safe before the rope initializes while `get_point()` and
+  `add_point_velocity()` are not. The addon's scripts are unchanged.
+
 ## [3.2.1] - 2026-12-11
 
 Examples only; the addon's scripts are unchanged.

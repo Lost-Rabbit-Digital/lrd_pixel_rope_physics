@@ -15,6 +15,7 @@ The repo root is also the demo/test project.
 | `addons/lrd_pixel_rope_physics/line_algorithms.gd` | `class_name LineAlgorithms`: Bresenham / DDA rasterizing |
 | `addons/lrd_pixel_rope_physics/plugin.gd`, `rope_creation_tool.gd` | Editor plugin and the toolbar rope-drawing tool (undoable) |
 | `addons/lrd_pixel_rope_physics/plugin.cfg` | Name, `version`, `min_godot_version="4.4"` |
+| `addons/lrd_pixel_rope_physics/SKILL.md` | The agent guide that ships with the addon (linked from the README). Keep its examples in step with the API and run them when you change a public property or method |
 | `addons/lrd_pixel_rope_physics/examples/` | Example scenes; `demo_menu.gd` is autoloaded as `PauseMenu` by this repo's `project.godot` only. Ships with the addon |
 | `tests/unit/` | gdUnit4 suites (`addons/gdUnit4/` is vendored) |
 | `native/lrd_rope_sim/` | Unused Rust prototype (`LRDRopeSim`); `native/godot/` holds its `.gdextension` and built binaries |
